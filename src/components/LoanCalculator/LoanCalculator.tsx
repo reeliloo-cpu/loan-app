@@ -35,9 +35,7 @@ const LoanCalculator = forwardRef<HTMLDivElement, LoanCalculatorProps>(({ showLo
             const isLocalhost = window.location.hostname === 'localhost';
             const isCI = process.env.CI === 'true';
 
-            const baseURL = isLocalhost && !isCI
-                ? 'http://localhost:8080'
-                : 'https://backend.tallinn-learning.ee';
+            const baseURL = 'https://backend.tallinn-learning.ee';
 
             const response = await axios.get<LoanCalcResponse>(`${baseURL}/api/loan-calc`, {
                 params: { amount, period },
